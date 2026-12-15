@@ -1,4 +1,4 @@
-"""Provide database connection and employee CRUD helpers.
+"""Provide database connection and employee CRUD helpers (Cursor-based).
 Database settings come from the project's configuration module.
 """
 
@@ -15,14 +15,24 @@ def get_connection():
 def display_employees(employees):
 
     print("\n========== EMPLOYEE RECORDS ==========")
-    
+
     for employee in employees:
+
+        if hasattr(employee,"id"):
+            emp_id = employee.id
+            name = employee.name
+            department = employee.department
+            salary = employee.salary
+            join_date = employee.join_date
+        else:
+            emp_id, name, department, salary, join_date = employee
+
         print(f"""
-        Employee ID : {employee[0]}
-        Name        : {employee[1]}
-        Department  : {employee[2]}
-        Salary      : {employee[3]}
-        Joining Date: {employee[4]}
+        Employee ID : {emp_id}
+        Name        : {name}
+        Department  : {department}
+        Salary      : {salary}
+        Joining Date: {join_date}
         --------------------------------
         """)
 
