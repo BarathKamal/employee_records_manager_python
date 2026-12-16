@@ -22,6 +22,7 @@ from orm_crud import (
     orm_delete_employee
 )
 
+from excel_transfer import import_employees_from_excel
 
 # Display and execute cursor-based CRUD operations.
 def cursor_crud_menu(connection):
@@ -111,7 +112,8 @@ def main():
             print("\n===== EMPLOYEE RECORDS MANAGER =====")
             print("1. CRUD using MySQL Cursor")
             print("2. CRUD using SQLAlchemy ORM")
-            print("3. Exit")
+            print("3. Import Employees from Excel")
+            print("4. Exit")
 
             choice = input("Enter your choice: ")
 
@@ -123,6 +125,9 @@ def main():
                     orm_crud_menu()
 
                 case "3":
+                    import_employees_from_excel()
+
+                case "4":
                     print("Exiting Employee Records Manager.")
                     break
 
